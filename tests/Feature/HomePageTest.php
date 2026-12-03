@@ -58,3 +58,10 @@ test('登入後的首頁不顯示 Dashboard 按鈕', function () {
 test('未登入的首頁仍顯示登入與註冊', function () {
     $this->get(route('home'))->assertSee('Log in')->assertSee('Register');
 });
+
+test('首頁連到 Laravel Rust Demo 網站', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Laravel Rust Demo')
+        ->assertSee('href="https://laravel-rust-demo-production-9kep7f.laravel.cloud/"', false);
+});

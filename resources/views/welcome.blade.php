@@ -38,6 +38,7 @@
                 <div class="flex flex-wrap gap-2">
                     <flux:button href="https://gravatar.com/flamerecca" target="_blank" rel="noopener" size="sm">個人名片</flux:button>
                     <flux:button href="https://github.com/flamerecca" target="_blank" rel="noopener" size="sm">GitHub</flux:button>
+                    <flux:button href="https://laravel-rust-demo-production-9kep7f.laravel.cloud/" target="_blank" rel="noopener" size="sm">Laravel Rust Demo</flux:button>
                 </div>
             </section>
 
