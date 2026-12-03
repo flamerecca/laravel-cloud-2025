@@ -75,6 +75,21 @@ enum NewsletterTopic: string implements HasLabel
         };
     }
 
+    /**
+     * The brand colour of the topic, used for the hover glow of its card.
+     */
+    public function accent(): string
+    {
+        return match ($this) {
+            self::Filament => '#efaf5d',
+            self::Laravel => '#ff2d20',
+            self::SpringBoot => '#6db33f',
+            self::Ktor => '#c811e1',
+            self::Exposed => '#7c4dff',
+            self::FastApi => '#009688',
+        };
+    }
+
     public function title(): string
     {
         return match ($this) {

@@ -187,3 +187,113 @@ a.term-card:focus-visible {
 [data-flux-control]:focus-visible {
     border-color: var(--color-phosphor);
 }
+
+.hero-title {
+    font-size: clamp(3rem, 11vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+}
+
+.hero-title::before {
+    content: none;
+}
+
+.hero-title::after {
+    content: '▌';
+    margin-inline-start: 0.1em;
+    animation: cursor-blink 1.1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.topic-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.topic-card-arrow {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+a.topic-card:hover,
+a.topic-card:focus-visible {
+    border-color: var(--topic-accent);
+    background-color: color-mix(in srgb, var(--topic-accent) 8%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--topic-accent) 28%, transparent);
+    transform: translateY(-4px);
+}
+
+a.topic-card:hover .topic-card-arrow,
+a.topic-card:focus-visible .topic-card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-title::after {
+        animation: none;
+    }
+
+    .topic-card,
+    .topic-card-arrow {
+        transition: none;
+    }
+
+    a.topic-card:hover,
+    a.topic-card:focus-visible {
+        transform: none;
+    }
+}
+
+.link-rows {
+    border-top: 1px dashed rgb(181 232 83 / 0.55);
+}
+
+.link-rows li {
+    border-bottom: 1px dashed rgb(181 232 83 / 0.55);
+}
+
+.link-row {
+    padding-inline: 0.5rem;
+    color: var(--color-phosphor);
+    transition: background-color 0.2s ease, color 0.2s ease, padding-inline 0.2s ease;
+}
+
+.link-row-arrow {
+    transition: transform 0.2s ease;
+}
+
+a.link-row:hover,
+a.link-row:focus-visible {
+    background-color: var(--color-phosphor);
+    color: var(--color-terminal);
+    padding-inline: 1rem;
+    outline: none;
+}
+
+a.link-row:hover .link-row-arrow,
+a.link-row:focus-visible .link-row-arrow {
+    transform: translate(0.25rem, -0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link-row,
+    .link-row-arrow {
+        transition: none;
+    }
+}
+
+.lidar-canvas {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.lidar-canvas.is-rendering {
+    opacity: 0.55;
+}

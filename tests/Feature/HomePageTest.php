@@ -65,3 +65,19 @@ test('首頁連到 Laravel Rust Demo 網站', function () {
         ->assertSee('Laravel Rust Demo')
         ->assertSee('href="https://laravel-rust-demo-production-9kep7f.laravel.cloud/"', false);
 });
+
+test('首頁使用大標題 Hero，電子報卡片帶有主題品牌色', function () {
+    $response = $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('hero-title', false);
+
+    foreach (NewsletterTopic::cases() as $topic) {
+        $response->assertSee('--topic-accent: '.$topic->accent(), false);
+    }
+});
+
+test('首頁背景有 lidar 點雲畫布', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('<canvas data-lidar', false);
+});
