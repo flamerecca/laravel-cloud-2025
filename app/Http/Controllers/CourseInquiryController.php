@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCourseInquiryRequest;
+use App\Mail\CourseInquiryReceived;
 use App\Models\CourseInquiry;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
 
 class CourseInquiryController extends Controller
 {
@@ -12,7 +14,12 @@ class CourseInquiryController extends Controller
     {
         // A filled honeypot gets the same answer, so bots learn nothing from it.
         if (! $request->filled('website')) {
-            CourseInquiry::query()->create($request->validated());
+            // Stored first, so the inquiry survives a mail failure.
+            $inquiry = CourseInquiry::query()->create($request->validated());
+
+            if (filled($recipient = config('services.course_inquiry.to'))) {
+                Mail::to($recipient)->queue(new CourseInquiryReceived($inquiry));
+            }
         }
 
         return redirect()

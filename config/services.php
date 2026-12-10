@@ -41,6 +41,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'course_inquiry' => [
+        'to' => env('COURSE_INQUIRY_EMAIL'),
+    ],
     'n8n' => [
         'webhook' => env('N8N_WEBHOOK_URL', 'https://your-n8n-url/webhook/newsletter'),
     ],
