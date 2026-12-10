@@ -12,7 +12,10 @@
             <x-home-button />
 
             <header class="flex flex-col gap-3">
-                <flux:heading size="xl" level="1" class="term-title">Laravel 基礎</flux:heading>
+                <div class="flex items-center gap-4">
+                    <img src="{{ Vite::asset('resources/images/Laravel.png') }}" alt="Laravel" class="size-12 shrink-0 rounded-sm" />
+                    <flux:heading size="xl" level="1" class="term-title">Laravel 基礎</flux:heading>
+                </div>
                 <flux:text>從路由、Blade、Eloquent 到自動化測試，用 Laravel 做出第一個網站。</flux:text>
             </header>
 

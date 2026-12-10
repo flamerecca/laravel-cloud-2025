@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Vite;
+
 test('課程頁介紹 Laravel 基礎', function () {
     $this->get(route('courses.laravel'))
         ->assertOk()
@@ -12,3 +14,9 @@ test('首頁有課程頁入口', function () {
         ->assertOk()
         ->assertSee('href="'.route('courses.laravel').'"', false);
 });
+
+test('Laravel 基礎旁顯示 Laravel logo', function (string $route) {
+    $this->get(route($route))
+        ->assertOk()
+        ->assertSee('src="'.Vite::asset('resources/images/Laravel.png').'" alt="Laravel"', false);
+})->with(['home', 'courses.laravel']);
