@@ -24,11 +24,11 @@ test('非管理員無法開啟詢問紀錄', function () {
 });
 
 test('可以查看完整訊息與刪除，不能新增或編輯', function () {
-    $inquiry = CourseInquiry::factory()->create();
+    $inquiry = CourseInquiry::factory()->create(['message' => str_repeat('想學 Laravel。', 10).'結尾標記']);
 
     livewire(ListCourseInquiries::class)
         ->mountAction(TestAction::make('view')->table($inquiry))
-        ->assertSee($inquiry->message)
+        ->assertMountedActionModalSee($inquiry->message)
         ->unmountAction()
         ->callAction(TestAction::make('delete')->table($inquiry));
 
