@@ -55,6 +55,17 @@
             </section>
 
             <section class="flex flex-col gap-6">
+                <flux:heading size="lg" level="2">課程</flux:heading>
+                <a href="{{ route('courses.laravel') }}" class="term-card topic-card flex items-center gap-4 p-4" style="--topic-accent: #ff2d20">
+                    <div class="flex flex-1 flex-col gap-1">
+                        <flux:heading level="3">Laravel 基礎</flux:heading>
+                        <flux:text>從路由、Blade、Eloquent 到自動化測試，用 Laravel 做出第一個網站。</flux:text>
+                    </div>
+                    <span class="topic-card-arrow text-xl text-phosphor" aria-hidden="true">→</span>
+                </a>
+            </section>
+
+            <section class="flex flex-col gap-6">
                 <flux:heading size="lg" level="2">電子報</flux:heading>
                 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($topics as $topic)
