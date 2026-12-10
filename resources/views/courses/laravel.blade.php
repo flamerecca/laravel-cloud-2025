@@ -54,7 +54,7 @@
 
                     {{-- Honeypot: people never see it, form-filling bots do. --}}
                     <div class="absolute -left-[9999px]" aria-hidden="true">
-                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        <input type="text" name="hp_field" tabindex="-1" autocomplete="off">
                     </div>
 
                     <flux:button type="submit" variant="primary" class="self-start">聯繫我上課</flux:button>

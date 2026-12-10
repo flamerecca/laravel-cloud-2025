@@ -13,7 +13,7 @@ class CourseInquiryController extends Controller
     public function __invoke(StoreCourseInquiryRequest $request): RedirectResponse
     {
         // A filled honeypot gets the same answer, so bots learn nothing from it.
-        if (! $request->filled('website')) {
+        if (! $request->filled('hp_field')) {
             // Stored first, so the inquiry survives a mail failure.
             $inquiry = CourseInquiry::query()->create($request->validated());
 

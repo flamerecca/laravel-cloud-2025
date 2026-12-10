@@ -48,7 +48,7 @@ test('驗證失敗後表單保留內容並顯示錯誤', function () {
 });
 
 test('honeypot 有值時顯示成功但不儲存', function () {
-    $this->post(route('courses.laravel.inquiries.store'), inquiry(['website' => 'http://spam.test']))
+    $this->post(route('courses.laravel.inquiries.store'), inquiry(['hp_field' => 'http://spam.test']))
         ->assertSessionHas('success');
 
     expect(CourseInquiry::count())->toBe(0);
@@ -66,7 +66,7 @@ test('課程頁有聯絡表單', function () {
     $this->get(route('courses.laravel'))
         ->assertSee('action="'.route('courses.laravel.inquiries.store').'"', false)
         ->assertSee('聯繫我上課')
-        ->assertSee('name="website"', false)
+        ->assertSee('name="hp_field"', false)
         ->assertSee('資料只用於回覆課程詢問');
 });
 
@@ -76,3 +76,9 @@ test('陣列輸入被拒絕後，課程頁仍可顯示', function (string $field
         ->post(route('courses.laravel.inquiries.store'), inquiry([$field => ['a']]))
         ->assertOk();
 })->with(['name', 'email', 'message']);
+
+test('自動填入常見欄位名稱不會讓詢問消失', function () {
+    $this->post(route('courses.laravel.inquiries.store'), inquiry(['website' => 'https://example.com']));
+
+    expect(CourseInquiry::count())->toBe(1);
+});

@@ -31,7 +31,7 @@ test('honeypot 有值時不寄信', function (array $payload) {
     Mail::fake();
     config(['services.course_inquiry.to' => 'teacher@example.com']);
 
-    $this->post(route('courses.laravel.inquiries.store'), [...$payload, 'website' => 'x']);
+    $this->post(route('courses.laravel.inquiries.store'), [...$payload, 'hp_field' => 'x']);
 
     Mail::assertNothingOutgoing();
 })->with('payload');
