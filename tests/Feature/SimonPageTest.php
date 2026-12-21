@@ -92,3 +92,15 @@ test('simon 頁有預設停用的音量滑桿', function () {
         ->assertSee('disabled', false)
         ->assertSee('音量');
 });
+
+test('simon 頁說明滑鼠與鍵盤的玩法', function () {
+    $this->get('/simon')
+        ->assertOk()
+        ->assertSee('data-simon-howto', false)
+        ->assertSee('怎麼玩')
+        ->assertSee('Enter')
+        ->assertSee('空白鍵')
+        ->assertSee('左上')
+        ->assertSee('右下')
+        ->assertSee('方向鍵');
+});

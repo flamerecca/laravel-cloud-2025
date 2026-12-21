@@ -49,6 +49,17 @@
                 </div>
             </section>
 
+            <section data-simon-howto class="flex flex-col gap-3">
+                <flux:heading size="lg" level="2">怎麼玩</flux:heading>
+                <ul class="flex list-disc flex-col gap-2 pl-5 text-ink-muted">
+                    <li>用滑鼠或觸控點中央的圓形，或按 <kbd>Enter</kbd> 或空白鍵，開始遊戲。</li>
+                    <li>看按鈕亮起的順序，等它播完，再照著按一遍。</li>
+                    <li>用滑鼠或觸控直接點按鈕，或用鍵盤：<kbd>1</kbd> 左上、<kbd>2</kbd> 右上、<kbd>3</kbd> 左下、<kbd>4</kbd> 右下。</li>
+                    <li>按錯就結束，再按 <kbd>Enter</kbd> 或空白鍵重新開始。</li>
+                    <li>目前不支援方向鍵。</li>
+                </ul>
+            </section>
+
             <section class="flex flex-col gap-3">
                 <flux:heading size="lg" level="2">這個畫面由 WebAssembly 繪製</flux:heading>
                 <flux:text>
