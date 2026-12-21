@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Course;
 use App\Models\CourseInquiry;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -21,6 +22,7 @@ class CourseInquiryFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->safeEmail(),
             'message' => fake()->sentence(),
+            'course' => Course::Laravel,
         ];
     }
 }
