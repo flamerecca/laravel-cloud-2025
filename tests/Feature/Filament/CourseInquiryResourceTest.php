@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Course;
 use App\Filament\Resources\CourseInquiries\CourseInquiryResource;
 use App\Filament\Resources\CourseInquiries\Pages\ListCourseInquiries;
 use App\Models\CourseInquiry;
@@ -35,4 +36,32 @@ test('可以查看完整訊息與刪除，不能新增或編輯', function () {
     expect(CourseInquiry::count())->toBe(0)
         ->and(CourseInquiryResource::canCreate())->toBeFalse()
         ->and(CourseInquiryResource::getPages())->toHaveKeys(['index'])->toHaveCount(1);
+});
+
+test('列表顯示課程名稱', function () {
+    $laravel = CourseInquiry::factory()->create(['course' => Course::Laravel]);
+    $sdd = CourseInquiry::factory()->create(['course' => Course::Sdd]);
+
+    livewire(ListCourseInquiries::class)
+        ->assertCanSeeTableRecords([$laravel, $sdd])
+        ->assertTableColumnStateSet('course', Course::Sdd, $sdd)
+        ->assertSee('SDD 規格驅動開發');
+});
+
+test('可依課程篩選', function () {
+    $laravel = CourseInquiry::factory()->create(['course' => Course::Laravel]);
+    $sdd = CourseInquiry::factory()->create(['course' => Course::Sdd]);
+
+    livewire(ListCourseInquiries::class)
+        ->filterTable('course', 'sdd')
+        ->assertCanSeeTableRecords([$sdd])
+        ->assertCanNotSeeTableRecords([$laravel]);
+});
+
+test('檢視視窗顯示課程', function () {
+    $inquiry = CourseInquiry::factory()->create(['course' => Course::Sdd]);
+
+    livewire(ListCourseInquiries::class)
+        ->mountAction(TestAction::make('view')->table($inquiry))
+        ->assertMountedActionModalSee('SDD 規格驅動開發');
 });
