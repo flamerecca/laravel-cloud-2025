@@ -240,14 +240,17 @@ export async function startSimon(canvas) {
         sound.unlock();
 
         const focused = document.activeElement;
+        // Enter and Space do nothing on a range slider, so after a player used the volume
+        // slider the game can safely take them, as the status text promises.
+        const onSlider = focused === volumeInput;
         if (['1', '2', '3', '4'].includes(event.key)) {
             game.key_down(Number(event.key) - 1);
-        } else if (event.key === 'Enter' && (focused === canvas || focused === document.body)) {
+        } else if (event.key === 'Enter' && (focused === canvas || focused === document.body || onSlider)) {
             // The status text promises Enter, so it must work on a freshly loaded page too.
             event.preventDefault();
             game.start();
-        } else if (event.key === ' ' && focused === canvas) {
-            // Space still scrolls the page unless the canvas has focus.
+        } else if (event.key === ' ' && (focused === canvas || onSlider)) {
+            // Space still scrolls the page unless the canvas or the slider has focus.
             event.preventDefault();
             game.start();
         }
