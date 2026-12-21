@@ -1,6 +1,6 @@
 //! Software renderer: draws the whole game into an RGBA buffer owned by wasm memory.
 
-use crate::game::{Game, Phase};
+use crate::game::{hit_test, Game, Hit, Phase};
 
 pub const WIDTH: usize = 360;
 pub const HEIGHT: usize = 360;
@@ -17,9 +17,10 @@ const PAD_COLORS: [[u8; 3]; 4] = [
     [70, 130, 240],
 ];
 
-/// Top-left corner of each pad. Every pad is 168 x 168 px.
-const PAD_ORIGINS: [(usize, usize); 4] = [(8, 8), (184, 8), (8, 184), (184, 184)];
-const PAD_SIZE: usize = 168;
+/// The board is a disc; the pads are quarter circles inside it.
+const DISC_RADIUS: i32 = 176;
+const RIM_WIDTH: i32 = 2;
+const DISC_BODY: [u8; 3] = [0x1c, 0x1c, 0x1c];
 
 const DIGIT_SCALE: usize = 4;
 const DIGIT_WIDTH: usize = 5 * DIGIT_SCALE;
@@ -75,14 +76,7 @@ pub fn draw(game: &Game, buf: &mut [u8]) {
     } else {
         30
     };
-    for (pad, &(x, y)) in PAD_ORIGINS.iter().enumerate() {
-        let color = if game.lit_pad() == Some(pad as u8) {
-            PAD_COLORS[pad]
-        } else {
-            scale(PAD_COLORS[pad], idle_percent)
-        };
-        fill_rect(buf, x, y, PAD_SIZE, PAD_SIZE, color);
-    }
+    draw_disc(buf, game, idle_percent);
 
     draw_center(buf);
     if game.phase() == Phase::Idle {
@@ -105,6 +99,33 @@ fn fill_rect(buf: &mut [u8], x: usize, y: usize, w: usize, h: usize, color: [u8;
     for row in y..(y + h).min(HEIGHT) {
         for col in x..(x + w).min(WIDTH) {
             put(buf, col, row, color);
+        }
+    }
+}
+
+fn draw_disc(buf: &mut [u8], game: &Game, idle_percent: u32) {
+    let rim_color = scale(PHOSPHOR, 60);
+    let lit = game.lit_pad();
+    for y in 4..(HEIGHT as i32 - 4) {
+        for x in 4..(WIDTH as i32 - 4) {
+            let (dx, dy) = (x - 180, y - 180);
+            let d2 = dx * dx + dy * dy;
+            if d2 > DISC_RADIUS * DISC_RADIUS {
+                continue;
+            }
+            let inner = DISC_RADIUS - RIM_WIDTH;
+            let color = if d2 >= inner * inner {
+                rim_color
+            } else if let Some(Hit::Pad(pad)) = hit_test(x, y) {
+                if lit == Some(pad) {
+                    PAD_COLORS[usize::from(pad)]
+                } else {
+                    scale(PAD_COLORS[usize::from(pad)], idle_percent)
+                }
+            } else {
+                DISC_BODY
+            };
+            put(buf, x as usize, y as usize, color);
         }
     }
 }
@@ -268,5 +289,45 @@ mod tests {
         g.score = 999;
         let mut buf = buffer();
         draw(&g, &mut buf);
+    }
+
+    #[test]
+    fn disc_corner_is_background() {
+        let mut buf = buffer();
+        draw(&Game::new(1), &mut buf);
+        assert_eq!(&pixel(&buf, 10, 10)[..3], &[0x15, 0x15, 0x15]);
+    }
+
+    #[test]
+    fn rim_is_tinted_phosphor() {
+        let mut buf = buffer();
+        draw(&Game::new(1), &mut buf);
+        let rim = pixel(&buf, 180, 5);
+        assert!(
+            rim[1] > rim[0] && rim[0] > rim[2],
+            "rim is not green-tinted: {rim:?}"
+        );
+        assert!(brightness(rim) > brightness(pixel(&buf, 2, 2)));
+    }
+
+    #[test]
+    fn cross_gap_shows_the_disc_body() {
+        let mut buf = buffer();
+        draw(&Game::new(1), &mut buf);
+        assert_eq!(&pixel(&buf, 178, 100)[..3], &[0x1c, 0x1c, 0x1c]);
+        assert_eq!(&pixel(&buf, 100, 178)[..3], &[0x1c, 0x1c, 0x1c]);
+    }
+
+    #[test]
+    fn lit_pad_uses_the_exact_pad_color() {
+        let seed = (0..).find(|&s| started(s).sequence()[0] == 0).unwrap();
+        let mut g = started(seed);
+        for _ in 0..6 {
+            g.tick(100);
+        }
+        assert_eq!(g.lit_pad(), Some(0));
+        let mut buf = buffer();
+        draw(&g, &mut buf);
+        assert_eq!(&pixel(&buf, 90, 90)[..3], &[60, 220, 110]);
     }
 }

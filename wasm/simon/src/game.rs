@@ -4,6 +4,8 @@ pub const SIZE: i32 = 360;
 
 const CENTER: i64 = 180;
 const CENTER_RADIUS: i64 = 48;
+const PAD_INNER_RADIUS: i64 = 52;
+const PAD_OUTER_RADIUS: i64 = 164;
 const LEAD_IN_MS: u32 = 600;
 const ROUND_PAUSE_MS: u32 = 800;
 const FLASH_MS: u32 = 200;
@@ -25,25 +27,24 @@ pub enum Hit {
     Center,
 }
 
-/// Maps a canvas coordinate to a pad or the center circle. Pads sit 8 px from the
-/// canvas edge with an 8 px gap between them. The center circle wins over the pads.
+/// Maps a canvas coordinate to a pad or the center circle. The board is a disc: four
+/// quarter-circle pads separated by an 8 px cross, with the center circle on top.
+/// This is the only place that defines the pad shapes; the renderer asks it per pixel.
 pub fn hit_test(x: i32, y: i32) -> Option<Hit> {
-    let (x, y) = (i64::from(x), i64::from(y));
-    let (dx, dy) = (x - CENTER, y - CENTER);
-    if dx * dx + dy * dy <= CENTER_RADIUS * CENTER_RADIUS {
+    let (dx, dy) = (i64::from(x) - CENTER, i64::from(y) - CENTER);
+    let r2 = dx * dx + dy * dy;
+    if r2 <= CENTER_RADIUS * CENTER_RADIUS {
         return Some(Hit::Center);
     }
-    let column = match x {
-        8..=175 => 0,
-        184..=351 => 1,
-        _ => return None,
-    };
-    let row = match y {
-        8..=175 => 0,
-        184..=351 => 1,
-        _ => return None,
-    };
-    Some(Hit::Pad(row * 2 + column))
+    if r2 < PAD_INNER_RADIUS * PAD_INNER_RADIUS || r2 > PAD_OUTER_RADIUS * PAD_OUTER_RADIUS {
+        return None;
+    }
+    if (-4..4).contains(&dx) || (-4..4).contains(&dy) {
+        return None;
+    }
+    let row = if dy < 0 { 0 } else { 2 };
+    let column = if dx < 0 { 0 } else { 1 };
+    Some(Hit::Pad(row + column))
 }
 
 /// How long each step stays lit in the given round (1-based).
@@ -416,5 +417,28 @@ mod tests {
         g.score = 999;
         play_correct(&mut g);
         assert_eq!(g.score(), 999);
+    }
+
+    #[test]
+    fn hit_test_follows_the_disc_shape() {
+        let cases = [
+            ((70, 70), Some(Hit::Pad(0))),
+            ((60, 60), None),
+            ((295, 295), Some(Hit::Pad(3))),
+            ((296, 296), None),
+            ((100, 180), None),
+            ((100, 183), None),
+            ((100, 184), Some(Hit::Pad(2))),
+            ((100, 175), Some(Hit::Pad(0))),
+            ((213, 213), Some(Hit::Center)),
+            ((214, 214), None),
+            ((219, 219), Some(Hit::Pad(3))),
+            ((200, 180), Some(Hit::Center)),
+            ((180, 20), None),
+            ((20, 20), None),
+        ];
+        for ((x, y), expected) in cases {
+            assert_eq!(hit_test(x, y), expected, "({x}, {y})");
+        }
     }
 }
