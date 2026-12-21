@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+    <head>
+        @include('partials.head', [
+            'title' => 'Simon Says',
+            'description' => '記住四色按鈕的順序再照著按一遍，畫面與遊戲邏輯都由 WebAssembly 負責。',
+            'canonical' => route('simon'),
+        ])
+    </head>
+    <body class="min-h-screen bg-terminal text-ink antialiased">
+        <main class="mx-auto flex min-h-svh w-full max-w-2xl flex-col gap-10 px-6 py-12">
+            <x-home-button />
+
+            <header class="flex flex-col gap-3">
+                <flux:heading size="xl" level="1" class="term-title">Simon Says</flux:heading>
+                <flux:text>記住四色按鈕亮起的順序，再照著按一遍。每過一回合就多一格，速度也會加快。</flux:text>
+            </header>
+
+            <section class="flex flex-col items-center gap-4">
+                <canvas
+                    data-simon
+                    width="360"
+                    height="360"
+                    tabindex="0"
+                    role="application"
+                    aria-label="Simon Says 遊戲畫面。按數字鍵 1 到 4 對應左上、右上、左下、右下四個按鈕，按 Enter 或空白鍵開始。"
+                    class="term-card aspect-square w-full max-w-sm touch-none bg-surface"
+                ></canvas>
+
+                <div data-simon-fallback hidden class="w-full max-w-sm">
+                    <flux:callout icon="exclamation-triangle" heading="這個瀏覽器無法執行遊戲" text="遊戲需要 WebAssembly。請改用較新版本的瀏覽器再試一次。" />
+                </div>
+
+                <p data-simon-status aria-live="polite" class="text-center text-phosphor">載入中⋯</p>
+
+                <dl class="flex gap-8 text-sm text-ink-muted">
+                    <div class="flex gap-2"><dt>分數</dt><dd data-simon-score class="text-ink">0</dd></div>
+                    <div class="flex gap-2"><dt>最高分</dt><dd data-simon-best class="text-ink">0</dd></div>
+                </dl>
+            </section>
+
+            <section class="flex flex-col gap-3">
+                <flux:heading size="lg" level="2">這個畫面由 WebAssembly 繪製</flux:heading>
+                <flux:text>
+                    遊戲規則與每個影格的像素都由 Rust 編譯成的 WebAssembly 計算，瀏覽器的 JavaScript 只負責把像素搬到畫布，並把點擊與鍵盤轉送給它。原始碼在專案的 <code>wasm/simon/</code>。
+                </flux:text>
+            </section>
+        </main>
+        @fluxScripts
+    </body>
+</html>

@@ -42,11 +42,12 @@
                             ['label' => '個人名片', 'href' => 'https://gravatar.com/flamerecca'],
                             ['label' => 'GitHub', 'href' => 'https://github.com/flamerecca'],
                             ['label' => 'Laravel Rust Demo', 'href' => 'https://laravel-rust-demo-production-9kep7f.laravel.cloud/'],
+                            ['label' => 'Simon Says', 'href' => route('simon'), 'internal' => true],
                         ] as $link)
                             <li>
-                                <a href="{{ $link['href'] }}" target="_blank" rel="noopener" class="link-row flex items-center justify-between gap-4 py-3 text-lg">
+                                <a href="{{ $link['href'] }}" @unless ($link['internal'] ?? false) target="_blank" rel="noopener" @endunless class="link-row flex items-center justify-between gap-4 py-3 text-lg">
                                     <span>{{ $link['label'] }}</span>
-                                    <span class="link-row-arrow" aria-hidden="true">↗</span>
+                                    <span class="link-row-arrow" aria-hidden="true">{{ ($link['internal'] ?? false) ? '→' : '↗' }}</span>
                                 </a>
                             </li>
                         @endforeach

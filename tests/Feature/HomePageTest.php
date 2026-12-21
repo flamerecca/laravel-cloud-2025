@@ -81,3 +81,17 @@ test('首頁背景有 lidar 點雲畫布', function () {
         ->assertOk()
         ->assertSee('<canvas data-lidar', false);
 });
+
+test('首頁連結列有 Simon Says 站內入口', function () {
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    preg_match('/<a [^>]*href="'.preg_quote(route('simon'), '/').'"[^>]*>/', $html, $simon);
+
+    expect($simon)->not->toBeEmpty()
+        ->and($simon[0])->not->toContain('target="_blank"');
+
+    foreach (['https://gravatar.com/flamerecca', 'https://github.com/flamerecca', 'https://laravel-rust-demo-production-9kep7f.laravel.cloud/'] as $external) {
+        preg_match('/<a [^>]*href="'.preg_quote($external, '/').'"[^>]*>/', $html, $link);
+        expect($link[0] ?? '')->toContain('target="_blank"');
+    }
+});

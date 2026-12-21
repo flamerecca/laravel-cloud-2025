@@ -8,3 +8,14 @@ if (lidar) {
         .then((dispose) => dispose && lidar.classList.add('is-rendering'))
         .catch(() => undefined);
 }
+
+const simon = document.querySelector('canvas[data-simon]');
+
+if (simon) {
+    import('./simon/game.js')
+        .then(({ startSimon }) => startSimon(simon))
+        .catch(() => {
+            simon.hidden = true;
+            document.querySelector('[data-simon-fallback]')?.removeAttribute('hidden');
+        });
+}
