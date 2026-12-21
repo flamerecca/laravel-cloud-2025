@@ -74,6 +74,12 @@ pub extern "C" fn score() -> u32 {
     with_state(|state| state.game.score())
 }
 
+/// The pad that is lit right now, 0 to 3, or -1 when none is. The page uses it to play tones.
+#[no_mangle]
+pub extern "C" fn lit_pad() -> i32 {
+    with_state(|state| state.game.lit_pad().map_or(-1, i32::from))
+}
+
 #[no_mangle]
 pub extern "C" fn phase() -> u32 {
     with_state(|state| state.game.phase() as u32)
@@ -115,5 +121,22 @@ mod tests {
         init(7);
         assert_eq!(phase(), 0);
         assert_eq!(score(), 0);
+    }
+
+    #[test]
+    fn lit_pad_follows_the_game() {
+        init(7);
+        assert_eq!(lit_pad(), -1);
+        start();
+        assert_eq!(lit_pad(), -1);
+        for _ in 0..6 {
+            tick(100);
+        }
+        assert!((0..=3).contains(&lit_pad()));
+        for _ in 0..6 {
+            tick(100);
+        }
+        assert_eq!(lit_pad(), -1);
+        assert_eq!(phase(), 2);
     }
 }

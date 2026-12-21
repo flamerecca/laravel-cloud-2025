@@ -1,5 +1,53 @@
 <?php
 
+/**
+ * Reads the names in a WebAssembly module's export section, so a stale module that
+ * merely contains a name somewhere in its debug data is not mistaken for a real export.
+ *
+ * @return list<string>
+ */
+function wasmExports(string $binary): array
+{
+    $offset = 8; // magic number and version
+
+    $leb = function () use ($binary, &$offset): int {
+        $value = 0;
+        $shift = 0;
+        do {
+            $byte = ord($binary[$offset++]);
+            $value |= ($byte & 0x7F) << $shift;
+            $shift += 7;
+        } while ($byte & 0x80);
+
+        return $value;
+    };
+
+    while ($offset < strlen($binary)) {
+        $id = ord($binary[$offset++]);
+        $size = $leb();
+        $end = $offset + $size;
+
+        if ($id !== 7) {
+            $offset = $end;
+
+            continue;
+        }
+
+        $names = [];
+        for ($count = $leb(); $count > 0; $count--) {
+            $length = $leb();
+            $names[] = substr($binary, $offset, $length);
+            $offset += $length;
+            $offset++; // export kind
+            $leb(); // index
+        }
+
+        return $names;
+    }
+
+    return [];
+}
+
 test('simon 頁可開啟並含遊戲畫布', function () {
     $this->get(route('simon'))
         ->assertOk()
@@ -10,16 +58,15 @@ test('simon 頁可開啟並含遊戲畫布', function () {
         ->assertSee('WebAssembly');
 });
 
-test('simon wasm 檔存在且為 wasm 且含必要匯出', function () {
+test('simon wasm 檔存在且為 wasm 且匯出必要函式', function () {
     $path = resource_path('wasm/simon.wasm');
 
     expect($path)->toBeFile();
 
     $binary = file_get_contents($path);
 
-    expect(substr($binary, 0, 4))->toBe("\0asm");
-
-    foreach (['frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase', 'init'] as $export) {
-        expect($binary)->toContain($export);
-    }
+    expect(substr($binary, 0, 4))->toBe("\0asm")
+        ->and(wasmExports($binary))->toContain(
+            'memory', 'frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase', 'init', 'lit_pad',
+        );
 });
