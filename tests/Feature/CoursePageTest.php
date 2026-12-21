@@ -20,3 +20,48 @@ test('Laravel 基礎旁顯示 Laravel logo', function (string $route) {
         ->assertOk()
         ->assertSee('src="'.Vite::asset('resources/images/Laravel.png').'" alt="Laravel"', false);
 })->with(['home', 'courses.laravel']);
+
+test('SDD 課程頁介紹規格驅動開發', function () {
+    $this->get(route('courses.sdd'))
+        ->assertOk()
+        ->assertSeeInOrder(['SDD 規格驅動開發', '適合對象', '課程大綱', '設計 OpenAPI 契約', 'Mocking', 'SDK 與 Stub 生成', '契約測試與 CI 驗證', '講師'])
+        ->assertSee('action="'.route('courses.sdd.inquiries.store').'"', false)
+        ->assertSee('name="hp_field"', false)
+        ->assertSee('資料只用於回覆課程詢問');
+});
+
+test('首頁課程區塊在 Laravel 基礎之後有 SDD 入口', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="'.route('courses.sdd').'"', false)
+        ->assertSeeInOrder(['Laravel 基礎', 'SDD 規格驅動開發']);
+});
+
+test('兩個課程頁的表單送往各自的路由', function (string $page, string $store) {
+    $this->get(route($page))->assertSee('action="'.route($store).'"', false);
+})->with([
+    ['courses.laravel', 'courses.laravel.inquiries.store'],
+    ['courses.sdd', 'courses.sdd.inquiries.store'],
+]);
+
+test('SDD 表單驗證失敗後頁面保留內容並顯示錯誤', function () {
+    $this->from(route('courses.sdd'))
+        ->followingRedirects()
+        ->post(route('courses.sdd.inquiries.store'), ['name' => '王小明', 'email' => 'bad', 'message' => '想學 SDD'])
+        ->assertOk()
+        ->assertSee('王小明')
+        ->assertSee('請輸入正確的 Email 格式。');
+});
+
+test('對 SDD 表單送陣列欄位後頁面仍可顯示', function (string $field) {
+    $this->from(route('courses.sdd'))
+        ->followingRedirects()
+        ->post(route('courses.sdd.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學 SDD', $field => ['a']])
+        ->assertOk();
+})->with(['name', 'email', 'message']);
+
+test('SDD 送出成功後顯示感謝訊息', function () {
+    $this->followingRedirects()
+        ->post(route('courses.sdd.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學 SDD'])
+        ->assertSee('已收到你的訊息');
+});

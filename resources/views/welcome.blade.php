@@ -64,6 +64,14 @@
                     </div>
                     <span class="topic-card-arrow text-xl text-phosphor" aria-hidden="true">→</span>
                 </a>
+                <a href="{{ route('courses.sdd') }}" class="term-card topic-card flex items-center gap-4 p-4" style="--topic-accent: #b5e853">
+                    <span class="term-card flex size-12 shrink-0 items-center justify-center text-xl text-phosphor" aria-hidden="true">{ }</span>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <flux:heading level="3">SDD 規格驅動開發</flux:heading>
+                        <flux:text>先寫好 OpenAPI 契約，讓前後端與測試用同一份規格並行開發。</flux:text>
+                    </div>
+                    <span class="topic-card-arrow text-xl text-phosphor" aria-hidden="true">→</span>
+                </a>
             </section>
 
             <section class="flex flex-col gap-6">
