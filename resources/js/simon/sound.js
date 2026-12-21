@@ -14,6 +14,9 @@ export function createSound() {
     let enabled = false;
     let context = null;
     let padTone = null;
+    let master = null;
+    // Slider percent; 50 is the base loudness, 100 is twice as loud, 0 is silent.
+    let volume = 50;
 
     const ignore = () => undefined;
 
@@ -50,7 +53,7 @@ export function createSound() {
             gain.gain.linearRampToValueAtTime(0, now + seconds);
         }
 
-        oscillator.connect(gain).connect(context.destination);
+        oscillator.connect(gain).connect(master);
         oscillator.start(now);
         // stop() throws if it is called before start().
         if (seconds) {
@@ -72,6 +75,17 @@ export function createSound() {
             }
         },
 
+        // Safe to call before the audio context exists: the value is applied once it does.
+        setVolume(percent) {
+            const value = Number(percent);
+            if (!Number.isFinite(value)) {
+                return;
+            }
+
+            volume = Math.min(100, Math.max(0, Math.round(value)));
+            master?.gain.setTargetAtTime(volume / 50, context.currentTime, 0.01);
+        },
+
         // Call from inside a user gesture: browsers refuse to start audio otherwise.
         unlock() {
             if (!enabled || !AudioContextClass) {
@@ -80,9 +94,15 @@ export function createSound() {
 
             try {
                 context ??= new AudioContextClass();
+                if (!master) {
+                    master = context.createGain();
+                    master.gain.value = volume / 50;
+                    master.connect(context.destination);
+                }
                 context.resume?.().catch(ignore);
             } catch {
                 context = null;
+                master = null;
             }
         },
 
@@ -90,7 +110,7 @@ export function createSound() {
         setPad(pad) {
             stopPadTone();
 
-            if (!enabled || !context || pad < 0 || pad >= PAD_FREQUENCIES.length) {
+            if (!enabled || !context || !master || pad < 0 || pad >= PAD_FREQUENCIES.length) {
                 return;
             }
 
@@ -105,7 +125,7 @@ export function createSound() {
         playOver() {
             stopPadTone();
 
-            if (!enabled || !context) {
+            if (!enabled || !context || !master) {
                 return;
             }
 

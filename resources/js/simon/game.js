@@ -5,6 +5,9 @@ const SIZE = 360;
 const REQUIRED = ['memory', 'init', 'frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase', 'lit_pad'];
 const BEST_KEY = 'simon-best';
 const SOUND_KEY = 'simon-sound';
+const VOLUME_KEY = 'simon-volume';
+const DEFAULT_VOLUME = 50;
+const VOLUME_STEP = 5;
 const GAME_OVER = 3;
 
 const MESSAGES = [
@@ -45,6 +48,28 @@ function writeSound(on) {
     }
 }
 
+// A whole number from 0 to 100, snapped to the slider's step; anything else is the default.
+function readVolume() {
+    try {
+        const raw = localStorage.getItem(VOLUME_KEY);
+        if (raw === null || !/^\d+$/.test(raw) || Number(raw) > 100) {
+            return DEFAULT_VOLUME;
+        }
+
+        return Math.round(Number(raw) / VOLUME_STEP) * VOLUME_STEP;
+    } catch {
+        return DEFAULT_VOLUME;
+    }
+}
+
+function writeVolume(value) {
+    try {
+        localStorage.setItem(VOLUME_KEY, String(value));
+    } catch {
+        // Private windows and blocked storage just forget the volume.
+    }
+}
+
 async function load() {
     if (typeof WebAssembly === 'undefined') {
         throw new Error('WebAssembly is not supported');
@@ -67,7 +92,7 @@ async function load() {
 function showFallback(canvas) {
     canvas.hidden = true;
     document.querySelector('[data-simon-fallback]')?.removeAttribute('hidden');
-    document.querySelector('[data-simon-sound]')?.setAttribute('hidden', '');
+    document.querySelector('[data-simon-sound-controls]')?.setAttribute('hidden', '');
     const status = document.querySelector('[data-simon-status]');
     if (status) {
         status.textContent = '';
@@ -90,6 +115,9 @@ export async function startSimon(canvas) {
     const context = canvas.getContext('2d');
     const sound = createSound();
     const soundButton = document.querySelector('[data-simon-sound]');
+    const soundControls = document.querySelector('[data-simon-sound-controls]');
+    const volumeInput = document.querySelector('[data-simon-volume]');
+    const volumeValue = document.querySelector('[data-simon-volume-value]');
     let soundOn = sound.supported && readSound();
     let best = readBest();
     let shownPhase = -1;
@@ -100,20 +128,40 @@ export async function startSimon(canvas) {
     const renderSoundButton = () => {
         soundButton.textContent = soundOn ? '聲音：開' : '聲音：關';
         soundButton.setAttribute('aria-pressed', String(soundOn));
+        volumeInput.disabled = !soundOn;
     };
 
     if (sound.supported) {
+        const volume = readVolume();
+        sound.setVolume(volume);
+        volumeInput.value = String(volume);
+        volumeValue.textContent = String(volume);
+
         sound.setEnabled(soundOn);
         renderSoundButton();
-        soundButton.addEventListener('click', () => {
+
+        soundButton.addEventListener('click', (event) => {
             soundOn = !soundOn;
             sound.setEnabled(soundOn);
             writeSound(soundOn);
             sound.unlock();
             renderSoundButton();
+
+            // After a mouse or touch click the button keeps focus, and then Enter would flip
+            // the sound again instead of starting the game. Hand focus back to the board.
+            if (event.detail > 0) {
+                canvas.focus();
+            }
+        });
+
+        volumeInput.addEventListener('input', () => {
+            const value = Number(volumeInput.value);
+            sound.setVolume(value);
+            writeVolume(value);
+            volumeValue.textContent = String(value);
         });
     } else {
-        soundButton.hidden = true;
+        soundControls.hidden = true;
     }
 
     bestEl.textContent = String(best);
@@ -185,7 +233,7 @@ export async function startSimon(canvas) {
 
     window.addEventListener('keydown', (event) => {
         // A held key repeats; one physical press must count as one press.
-        if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input, textarea, select')) {
+        if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input:not([type="range"]), textarea, select')) {
             return;
         }
 

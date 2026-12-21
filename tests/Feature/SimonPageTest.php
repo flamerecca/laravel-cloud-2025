@@ -78,3 +78,17 @@ test('simon 頁有預設關閉的聲音開關', function () {
         ->assertSee('aria-pressed="false"', false)
         ->assertSee('聲音：關');
 });
+
+test('simon 頁有預設停用的音量滑桿', function () {
+    $this->get(route('simon'))
+        ->assertOk()
+        ->assertSee('data-simon-sound-controls', false)
+        ->assertSee('data-simon-volume', false)
+        ->assertSee('type="range"', false)
+        ->assertSee('min="0"', false)
+        ->assertSee('max="100"', false)
+        ->assertSee('step="5"', false)
+        ->assertSee('value="50"', false)
+        ->assertSee('disabled', false)
+        ->assertSee('音量');
+});

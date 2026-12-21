@@ -38,7 +38,15 @@
                     <div class="flex gap-2"><dt>最高分</dt><dd data-simon-best class="text-ink">0</dd></div>
                 </dl>
 
-                <button type="button" data-simon-sound aria-pressed="false" class="term-card px-3 py-1 text-sm text-ink-muted hover:text-ink">聲音：關</button>
+                <div data-simon-sound-controls class="flex flex-wrap items-center justify-center gap-4">
+                    <button type="button" data-simon-sound aria-pressed="false" class="term-card px-3 py-1 text-sm text-ink-muted hover:text-ink">聲音：關</button>
+
+                    <label class="flex items-center gap-2 text-sm text-ink-muted">
+                        <span>音量</span>
+                        <input type="range" data-simon-volume min="0" max="100" step="5" value="50" disabled aria-label="音量" class="w-32 accent-phosphor disabled:opacity-40">
+                        <span data-simon-volume-value aria-hidden="true" class="w-8 text-right text-ink">50</span>
+                    </label>
+                </div>
             </section>
 
             <section class="flex flex-col gap-3">
