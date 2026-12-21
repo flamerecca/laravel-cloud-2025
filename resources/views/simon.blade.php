@@ -37,6 +37,8 @@
                     <div class="flex gap-2"><dt>分數</dt><dd data-simon-score class="text-ink">0</dd></div>
                     <div class="flex gap-2"><dt>最高分</dt><dd data-simon-best class="text-ink">0</dd></div>
                 </dl>
+
+                <button type="button" data-simon-sound aria-pressed="false" class="term-card px-3 py-1 text-sm text-ink-muted hover:text-ink">聲音：關</button>
             </section>
 
             <section class="flex flex-col gap-3">

@@ -16,6 +16,7 @@ if (simon) {
         .then(({ startSimon }) => startSimon(simon))
         .catch(() => {
             simon.hidden = true;
+            document.querySelector('[data-simon-sound]')?.setAttribute('hidden', '');
             document.querySelector('[data-simon-fallback]')?.removeAttribute('hidden');
         });
 }

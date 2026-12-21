@@ -70,3 +70,11 @@ test('simon wasm 檔存在且為 wasm 且匯出必要函式', function () {
             'memory', 'frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase', 'init', 'lit_pad',
         );
 });
+
+test('simon 頁有預設關閉的聲音開關', function () {
+    $this->get(route('simon'))
+        ->assertOk()
+        ->assertSee('data-simon-sound', false)
+        ->assertSee('aria-pressed="false"', false)
+        ->assertSee('聲音：關');
+});

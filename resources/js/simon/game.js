@@ -1,8 +1,10 @@
 import wasmUrl from '../../wasm/simon.wasm?url';
+import { createSound } from './sound.js';
 
 const SIZE = 360;
-const REQUIRED = ['memory', 'init', 'frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase'];
+const REQUIRED = ['memory', 'init', 'frame_ptr', 'tick', 'pointer_down', 'key_down', 'start', 'score', 'phase', 'lit_pad'];
 const BEST_KEY = 'simon-best';
+const SOUND_KEY = 'simon-sound';
 const GAME_OVER = 3;
 
 const MESSAGES = [
@@ -24,6 +26,22 @@ function writeBest(value) {
         localStorage.setItem(BEST_KEY, String(value));
     } catch {
         // Private windows and blocked storage just forget the best score.
+    }
+}
+
+function readSound() {
+    try {
+        return localStorage.getItem(SOUND_KEY) === 'on';
+    } catch {
+        return false;
+    }
+}
+
+function writeSound(on) {
+    try {
+        localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
+    } catch {
+        // Private windows and blocked storage just forget the choice.
     }
 }
 
@@ -49,6 +67,7 @@ async function load() {
 function showFallback(canvas) {
     canvas.hidden = true;
     document.querySelector('[data-simon-fallback]')?.removeAttribute('hidden');
+    document.querySelector('[data-simon-sound]')?.setAttribute('hidden', '');
     const status = document.querySelector('[data-simon-status]');
     if (status) {
         status.textContent = '';
@@ -69,10 +88,33 @@ export async function startSimon(canvas) {
     }
 
     const context = canvas.getContext('2d');
+    const sound = createSound();
+    const soundButton = document.querySelector('[data-simon-sound]');
+    let soundOn = sound.supported && readSound();
     let best = readBest();
     let shownPhase = -1;
     let shownScore = -1;
+    let shownLit = -1;
     let last = performance.now();
+
+    const renderSoundButton = () => {
+        soundButton.textContent = soundOn ? '聲音：開' : '聲音：關';
+        soundButton.setAttribute('aria-pressed', String(soundOn));
+    };
+
+    if (sound.supported) {
+        sound.setEnabled(soundOn);
+        renderSoundButton();
+        soundButton.addEventListener('click', () => {
+            soundOn = !soundOn;
+            sound.setEnabled(soundOn);
+            writeSound(soundOn);
+            sound.unlock();
+            renderSoundButton();
+        });
+    } else {
+        soundButton.hidden = true;
+    }
 
     bestEl.textContent = String(best);
     game.init((Math.random() * 2 ** 32) >>> 0);
@@ -82,6 +124,10 @@ export async function startSimon(canvas) {
         const score = game.score();
         if (phase === shownPhase && score === shownScore) {
             return;
+        }
+
+        if (phase === GAME_OVER && shownPhase !== GAME_OVER) {
+            sound.playOver();
         }
 
         if (phase === GAME_OVER && score > best) {
@@ -106,11 +152,19 @@ export async function startSimon(canvas) {
         context.putImageData(new ImageData(pixels, SIZE, SIZE), 0, 0);
         sync();
 
+        // The game-over buzz replaces the pad tone, so no pad sounds once the game is over.
+        const lit = game.phase() === GAME_OVER ? -1 : game.lit_pad();
+        if (lit !== shownLit) {
+            sound.setPad(lit);
+            shownLit = lit;
+        }
+
         requestAnimationFrame(frame);
     };
 
     canvas.addEventListener('pointerdown', (event) => {
         event.preventDefault();
+        sound.unlock();
         const rect = canvas.getBoundingClientRect();
         game.pointer_down(
             Math.floor(((event.clientX - rect.left) * SIZE) / rect.width),
@@ -118,11 +172,24 @@ export async function startSimon(canvas) {
         );
     });
 
+    // Touch input only counts as a user gesture for audio when the finger lifts.
+    canvas.addEventListener('pointerup', () => sound.unlock());
+
+    // requestAnimationFrame stops in a hidden tab, so a playing tone would otherwise hang on.
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            sound.setPad(-1);
+            shownLit = -2;
+        }
+    });
+
     window.addEventListener('keydown', (event) => {
         // A held key repeats; one physical press must count as one press.
         if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input, textarea, select')) {
             return;
         }
+
+        sound.unlock();
 
         const focused = document.activeElement;
         if (['1', '2', '3', '4'].includes(event.key)) {
