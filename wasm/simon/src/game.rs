@@ -64,7 +64,7 @@ pub struct Game {
     rng: u32,
     sequence: Vec<u8>,
     phase: Phase,
-    score: u32,
+    pub(crate) score: u32,
     /// Milliseconds spent in the current Showing phase.
     show_ms: u32,
     /// Pause before the first step is lit.
