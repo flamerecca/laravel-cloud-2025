@@ -22,6 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('course_inquiries', function (Blueprint $table) {
+            $table->dropIndex(['course']);
             $table->dropColumn('course');
         });
     }

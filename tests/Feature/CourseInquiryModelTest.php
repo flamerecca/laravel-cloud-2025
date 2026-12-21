@@ -3,6 +3,7 @@
 use App\Enums\Course;
 use App\Models\CourseInquiry;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 test('course 預設為 laravel', function () {
     DB::table('course_inquiries')->insert([
@@ -29,3 +30,9 @@ test('label 與 pageRoute 對應兩門課', function (Course $course, string $la
     'laravel' => [Course::Laravel, 'Laravel 基礎', 'courses.laravel'],
     'sdd' => [Course::Sdd, 'SDD 規格驅動開發', 'courses.sdd'],
 ]);
+
+test('course 欄位的 migration 可以還原', function () {
+    $this->artisan('migrate:rollback', ['--path' => 'database/migrations/2026_12_21_182230_add_course_to_course_inquiries_table.php'])->assertSuccessful();
+
+    expect(Schema::hasColumn('course_inquiries', 'course'))->toBeFalse();
+});
