@@ -82,3 +82,48 @@ test('自動填入常見欄位名稱不會讓詢問消失', function () {
 
     expect(CourseInquiry::count())->toBe(1);
 });
+
+test('SDD 表單送出會儲存為 sdd 並回到 SDD 頁', function () {
+    $this->post(route('courses.sdd.inquiries.store'), inquiry())
+        ->assertRedirect(route('courses.sdd').'#contact')
+        ->assertSessionHas('success');
+
+    $this->assertDatabaseHas('course_inquiries', [...inquiry(), 'course' => 'sdd']);
+});
+
+test('Laravel 表單送出會儲存為 laravel', function () {
+    $this->post(route('courses.laravel.inquiries.store'), inquiry());
+
+    $this->assertDatabaseHas('course_inquiries', [...inquiry(), 'course' => 'laravel']);
+});
+
+test('表單偽造 course 欄位不影響結果', function (string $route, string $forged, string $expected) {
+    $this->post(route($route), inquiry(['course' => $forged]));
+
+    expect(CourseInquiry::query()->sole()->course->value)->toBe($expected);
+})->with([
+    'SDD 路由偽造 laravel' => ['courses.sdd.inquiries.store', 'laravel', 'sdd'],
+    'Laravel 路由偽造 sdd' => ['courses.laravel.inquiries.store', 'sdd', 'laravel'],
+]);
+
+test('SDD 表單驗證失敗回到 SDD 頁且不儲存', function (string $field, mixed $value) {
+    $this->post(route('courses.sdd.inquiries.store'), inquiry([$field => $value]))
+        ->assertRedirect(route('courses.sdd').'#contact')
+        ->assertSessionHasErrors($field);
+
+    expect(CourseInquiry::count())->toBe(0);
+})->with([
+    '缺姓名' => ['name', ''],
+    '姓名含換行' => ['name', "王小明\r\nBcc: x@example.com"],
+    '姓名是陣列' => ['name', ['a']],
+    'Email 格式錯' => ['email', 'not-an-email'],
+    '訊息是陣列' => ['message', ['a']],
+]);
+
+test('SDD 表單的 honeypot 有值時顯示成功但不儲存', function () {
+    $this->post(route('courses.sdd.inquiries.store'), inquiry(['hp_field' => 'http://spam.test']))
+        ->assertRedirect(route('courses.sdd').'#contact')
+        ->assertSessionHas('success');
+
+    expect(CourseInquiry::count())->toBe(0);
+});

@@ -47,6 +47,8 @@ class StoreCourseInquiryRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return route('courses.laravel').'#contact';
+        $course = $this->route('course');
+
+        return route($course->pageRoute()).'#contact';
     }
 }

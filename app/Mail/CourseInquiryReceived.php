@@ -22,7 +22,7 @@ class CourseInquiryReceived extends Mailable implements ShouldQueue
         return new Envelope(
             from: new Address(config('mail.newsletter_from.address'), config('mail.newsletter_from.name')),
             replyTo: [new Address($this->inquiry->email, $this->inquiry->name)],
-            subject: "課程詢問：{$this->inquiry->name}",
+            subject: "課程詢問：{$this->inquiry->course->label()}，{$this->inquiry->name}",
         );
     }
 

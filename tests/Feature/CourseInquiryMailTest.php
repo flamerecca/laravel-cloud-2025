@@ -14,7 +14,7 @@ test('送出詢問後把通知信排入佇列', function (array $payload) {
 
     Mail::assertQueued(CourseInquiryReceived::class, fn ($mail) => $mail->hasTo('teacher@example.com')
         && $mail->hasReplyTo('ming@example.com')
-        && $mail->hasSubject('課程詢問：王小明'));
+        && $mail->hasSubject('課程詢問：Laravel 基礎，王小明'));
 })->with('payload');
 
 test('收件人未設定時只儲存不寄信', function (array $payload, ?string $to) {
@@ -44,4 +44,14 @@ test('訊息中的 HTML 與 Markdown 照原文顯示', function () {
     expect($html)->toContain('&lt;a href=')
         ->toContain('[x](https://spam.test)')
         ->not->toContain('<a href="https://spam.test"');
+});
+
+test('SDD 詢問的通知信主旨與內文含課程名稱', function () {
+    Mail::fake();
+    config(['services.course_inquiry.to' => 'teacher@example.com']);
+
+    $this->post(route('courses.sdd.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學 SDD']);
+
+    Mail::assertQueued(CourseInquiryReceived::class, fn ($mail) => $mail->hasSubject('課程詢問：SDD 規格驅動開發，王小明')
+        && str_contains($mail->render(), '課程：SDD 規格驅動開發'));
 });

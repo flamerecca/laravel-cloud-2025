@@ -1,10 +1,19 @@
 <?php
 
+use App\Enums\Course;
 use App\Http\Controllers\CourseInquiryController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/courses/laravel', 'courses.laravel')->name('courses.laravel');
+Route::view('/courses/sdd', 'courses.sdd')->name('courses.sdd');
 
+// The course comes from the route, never from the form, so visitors cannot forge it.
 Route::post('/courses/laravel/inquiries', CourseInquiryController::class)
+    ->defaults('course', Course::Laravel->value)
     ->middleware('throttle:6,1')
     ->name('courses.laravel.inquiries.store');
+
+Route::post('/courses/sdd/inquiries', CourseInquiryController::class)
+    ->defaults('course', Course::Sdd->value)
+    ->middleware('throttle:6,1')
+    ->name('courses.sdd.inquiries.store');
