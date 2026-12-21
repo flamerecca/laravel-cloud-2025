@@ -119,13 +119,20 @@ export async function startSimon(canvas) {
     });
 
     window.addEventListener('keydown', (event) => {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input, textarea, select')) {
+        // A held key repeats; one physical press must count as one press.
+        if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input, textarea, select')) {
             return;
         }
 
+        const focused = document.activeElement;
         if (['1', '2', '3', '4'].includes(event.key)) {
             game.key_down(Number(event.key) - 1);
-        } else if ((event.key === 'Enter' || event.key === ' ') && document.activeElement === canvas) {
+        } else if (event.key === 'Enter' && (focused === canvas || focused === document.body)) {
+            // The status text promises Enter, so it must work on a freshly loaded page too.
+            event.preventDefault();
+            game.start();
+        } else if (event.key === ' ' && focused === canvas) {
+            // Space still scrolls the page unless the canvas has focus.
             event.preventDefault();
             game.start();
         }
