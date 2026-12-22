@@ -112,16 +112,36 @@ export async function startBoids(canvas) {
         syncPointer(event.shiftKey);
     });
 
+    // A mouse with no button down only hovers, and the flock dodges it. Touch has no hover.
+    const hover = (event) => {
+        if (event.pointerType === 'mouse' && held.size === 0) {
+            const [x, y] = toCanvas(event);
+            boids.pointer(x, y, REPEL);
+        }
+    };
+
     canvas.addEventListener('pointermove', (event) => {
         if (held.has(event.pointerId)) {
             held.set(event.pointerId, toCanvas(event));
             syncPointer(event.shiftKey);
+        } else {
+            hover(event);
+        }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+        if (held.size === 0) {
+            boids.pointer(0, 0, 0);
         }
     });
 
     const release = (event) => {
         held.delete(event.pointerId);
         syncPointer(event.shiftKey);
+        // Let go while still over the canvas, and the flock goes back to dodging the cursor.
+        if (canvas.matches(':hover')) {
+            hover(event);
+        }
     };
     // lostpointercapture follows pointerup and pointercancel, and also fires when capture is
     // lost any other way, so it is the one place a held pointer is let go.

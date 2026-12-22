@@ -58,3 +58,10 @@ test('首頁連結列有 Boids 入口', function () {
         ->assertOk()
         ->assertSee('href="'.route('boids').'"', false);
 });
+
+test('boids 頁說明滑鼠移過畫面時鳥群會閃避', function () {
+    $this->get(route('boids'))
+        ->assertOk()
+        ->assertSee('滑鼠移過畫面，鳥群會閃避')
+        ->assertSee('aria-label="Boids 鳥群模擬畫面。滑鼠移過畫面，鳥群會閃避', false);
+});

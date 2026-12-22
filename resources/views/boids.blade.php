@@ -23,7 +23,7 @@
                     height="400"
                     tabindex="0"
                     role="application"
-                    aria-label="Boids 鳥群模擬畫面。按住滑鼠或觸控可以吸引鳥群，按住 Shift 再按則是驅散，按空白鍵暫停或繼續。"
+                    aria-label="Boids 鳥群模擬畫面。滑鼠移過畫面，鳥群會閃避。按住滑鼠或觸控可以吸引鳥群，按住 Shift 再按則是驅散，按空白鍵暫停或繼續。"
                     class="term-card aspect-[8/5] w-full touch-none bg-surface"
                 ></canvas>
 
@@ -62,6 +62,7 @@
             <section data-boids-howto class="flex flex-col gap-3">
                 <flux:heading size="lg" level="2">怎麼玩</flux:heading>
                 <ul class="flex list-disc flex-col gap-2 pl-5 text-ink-muted">
+                    <li>滑鼠移過畫面，鳥群會閃避，不用按下去。</li>
                     <li>在畫面上按住滑鼠或觸控，鳥群會被吸引過來。</li>
                     <li>按住 <kbd>Shift</kbd> 再按，或用第二根手指，鳥群會被驅散。</li>
                     <li>點過畫面或滑桿後，按空白鍵可以暫停或繼續。</li>
