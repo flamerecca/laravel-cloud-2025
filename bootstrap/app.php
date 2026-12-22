@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__.'/../routes/web/newsletter.php',
             __DIR__.'/../routes/web/course.php',
             __DIR__.'/../routes/web/simon.php',
+            __DIR__.'/../routes/web/boids.php',
             __DIR__.'/../routes/web/fallback.php',
         ],
         api: [

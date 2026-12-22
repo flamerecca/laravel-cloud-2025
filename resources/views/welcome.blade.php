@@ -43,6 +43,7 @@
                             ['label' => 'GitHub', 'href' => 'https://github.com/flamerecca'],
                             ['label' => 'Laravel Rust Demo', 'href' => 'https://laravel-rust-demo-production-9kep7f.laravel.cloud/'],
                             ['label' => 'Simon Says', 'href' => route('simon'), 'internal' => true],
+                            ['label' => 'Boids 鳥群模擬', 'href' => route('boids'), 'internal' => true],
                         ] as $link)
                             <li>
                                 <a href="{{ $link['href'] }}" @unless ($link['internal'] ?? false) target="_blank" rel="noopener" @endunless class="link-row flex items-center justify-between gap-4 py-3 text-lg">

@@ -20,3 +20,15 @@ if (simon) {
             document.querySelector('[data-simon-fallback]')?.removeAttribute('hidden');
         });
 }
+
+const boids = document.querySelector('canvas[data-boids]');
+
+if (boids) {
+    import('./boids/game.js')
+        .then(({ startBoids }) => startBoids(boids))
+        .catch(() => {
+            boids.hidden = true;
+            document.querySelector('[data-boids-controls]')?.setAttribute('hidden', '');
+            document.querySelector('[data-boids-fallback]')?.removeAttribute('hidden');
+        });
+}
