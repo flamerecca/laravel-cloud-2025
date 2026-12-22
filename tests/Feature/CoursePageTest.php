@@ -65,3 +65,24 @@ test('SDD 送出成功後顯示感謝訊息', function () {
         ->post(route('courses.sdd.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學 SDD'])
         ->assertSee('已收到你的訊息');
 });
+
+test('Laravel Rust 基礎課程頁介紹課程並送往自己的表單', function () {
+    $this->get(route('courses.rust'))
+        ->assertOk()
+        ->assertSeeInOrder(['Laravel Rust 基礎', '適合對象', '課程大綱', 'Rust 語法與 Cargo', '所有權與借用', '用 Rust 寫 Laravel 呼叫的模組', '編成 WebAssembly 放進網頁', '講師'])
+        ->assertSee('action="'.route('courses.rust.inquiries.store').'"', false);
+});
+
+test('首頁課程區塊有 Laravel Rust 基礎入口', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="'.route('courses.rust').'"', false)
+        ->assertSeeInOrder(['SDD 規格驅動開發', 'Laravel Rust 基礎']);
+});
+
+test('Laravel Rust 基礎送出成功後顯示感謝訊息', function () {
+    $this->followingRedirects()
+        ->post(route('courses.rust.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學 Rust'])
+        ->assertSee('已收到你的訊息');
+    $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'rust']);
+});

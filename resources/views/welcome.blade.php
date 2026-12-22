@@ -73,6 +73,14 @@
                     </div>
                     <span class="topic-card-arrow text-xl text-phosphor" aria-hidden="true">→</span>
                 </a>
+                <a href="{{ route('courses.rust') }}" class="term-card topic-card flex items-center gap-4 p-4" style="--topic-accent: #f74c00">
+                    <span class="term-card flex size-12 shrink-0 items-center justify-center text-xl text-phosphor" aria-hidden="true">Rs</span>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <flux:heading level="3">Laravel Rust 基礎</flux:heading>
+                        <flux:text>從所有權與 Cargo 開始，學會用 Rust 寫出 Laravel 能呼叫的高效能模組。</flux:text>
+                    </div>
+                    <span class="topic-card-arrow text-xl text-phosphor" aria-hidden="true">→</span>
+                </a>
             </section>
 
             <section class="flex flex-col gap-6">
