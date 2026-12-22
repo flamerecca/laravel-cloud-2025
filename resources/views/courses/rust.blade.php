@@ -13,7 +13,7 @@
 
             <header class="flex flex-col gap-3">
                 <div class="flex items-center gap-4">
-                    <span class="term-card flex size-12 shrink-0 items-center justify-center text-xl text-phosphor" aria-hidden="true">Rs</span>
+                    <img src="{{ Vite::asset('resources/images/LaravelRust.png') }}" alt="Laravel Rust" class="size-12 shrink-0 rounded-sm" />
                     <flux:heading size="xl" level="1" class="term-title">Laravel Rust 基礎</flux:heading>
                 </div>
                 <flux:text>從所有權與 Cargo 開始，學會用 Rust 寫出 Laravel 能呼叫的高效能模組。</flux:text>

@@ -86,3 +86,9 @@ test('Laravel Rust 基礎送出成功後顯示感謝訊息', function () {
         ->assertSee('已收到你的訊息');
     $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'rust']);
 });
+
+test('Laravel Rust 基礎旁顯示 Laravel Rust logo', function (string $route) {
+    $this->get(route($route))
+        ->assertOk()
+        ->assertSee('src="'.Vite::asset('resources/images/LaravelRust.png').'" alt="Laravel Rust"', false);
+})->with(['home', 'courses.rust']);
