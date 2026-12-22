@@ -104,3 +104,12 @@ test('simon 頁說明滑鼠與鍵盤的玩法', function () {
         ->assertSee('右下')
         ->assertSee('方向鍵');
 });
+
+test('simon 頁的說明與現有功能一致', function () {
+    $this->get('/simon')
+        ->assertOk()
+        ->assertDontSee('只負責把像素搬到畫布')
+        ->assertSee('Web Audio')
+        ->assertDontSee('按 Enter 或空白鍵，開始遊戲')
+        ->assertSee('點過畫面後');
+});

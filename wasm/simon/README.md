@@ -4,7 +4,7 @@
 
 - `src/game.rs`：遊戲核心，純邏輯，可用 `cargo test` 測。
 - `src/render.rs`：把畫面畫進 360 x 360 的 RGBA 緩衝區。
-- `src/exports.rs`：瀏覽器呼叫的 C 介面，JS 只負責把緩衝區搬到 canvas 並轉送輸入。
+- `src/exports.rs`：瀏覽器呼叫的 C 介面。JS 把緩衝區搬到 canvas 並轉送輸入，聲音與音量由 `resources/js/simon/sound.js` 用 Web Audio 合成，wasm 只透過 `lit_pad()` 告訴 JS 哪個按鈕亮著。
 
 ## 建置
 

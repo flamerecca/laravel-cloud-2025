@@ -52,10 +52,10 @@
             <section data-simon-howto class="flex flex-col gap-3">
                 <flux:heading size="lg" level="2">怎麼玩</flux:heading>
                 <ul class="flex list-disc flex-col gap-2 pl-5 text-ink-muted">
-                    <li>用滑鼠或觸控點中央的圓形，或按 <kbd>Enter</kbd> 或空白鍵，開始遊戲。</li>
+                    <li>用滑鼠或觸控點中央的圓形，或按 <kbd>Enter</kbd>，開始遊戲。點過畫面後也可以按空白鍵。</li>
                     <li>看按鈕亮起的順序，等它播完，再照著按一遍。</li>
                     <li>用滑鼠或觸控直接點按鈕，或用鍵盤：<kbd>1</kbd> 左上、<kbd>2</kbd> 右上、<kbd>3</kbd> 左下、<kbd>4</kbd> 右下。</li>
-                    <li>按錯就結束，再按 <kbd>Enter</kbd> 或空白鍵重新開始。</li>
+                    <li>按錯或超過 3 秒沒按就結束，再按 <kbd>Enter</kbd> 重新開始。</li>
                     <li>目前不支援方向鍵。</li>
                 </ul>
             </section>
@@ -63,7 +63,7 @@
             <section class="flex flex-col gap-3">
                 <flux:heading size="lg" level="2">這個畫面由 WebAssembly 繪製</flux:heading>
                 <flux:text>
-                    遊戲規則與每個影格的像素都由 Rust 編譯成的 WebAssembly 計算，瀏覽器的 JavaScript 只負責把像素搬到畫布，並把點擊與鍵盤轉送給它。原始碼在專案的 <code>wasm/simon/</code>。
+                    遊戲規則與每個影格的像素都由 Rust 編譯成的 WebAssembly 計算，瀏覽器的 JavaScript 負責把像素搬到畫布、轉送點擊與鍵盤，並用 Web Audio 合成聲音。原始碼在專案的 <code>wasm/simon/</code>。
                 </flux:text>
             </section>
         </main>
