@@ -243,8 +243,13 @@ export async function startSimon(canvas) {
         // Enter and Space do nothing on a range slider, so after a player used the volume
         // slider the game can safely take them, as the status text promises.
         const onSlider = focused === volumeInput;
+        // Q W / A S mirror the 2x2 layout. event.code is the physical key, so it also
+        // works while a non-Latin input method is active.
+        const padByCode = { KeyQ: 0, KeyW: 1, KeyA: 2, KeyS: 3 };
         if (['1', '2', '3', '4'].includes(event.key)) {
             game.key_down(Number(event.key) - 1);
+        } else if (event.code in padByCode) {
+            game.key_down(padByCode[event.code]);
         } else if (event.key === 'Enter' && (focused === canvas || focused === document.body || onSlider)) {
             // The status text promises Enter, so it must work on a freshly loaded page too.
             event.preventDefault();

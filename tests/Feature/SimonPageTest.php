@@ -113,3 +113,13 @@ test('simon 頁的說明與現有功能一致', function () {
         ->assertDontSee('按 Enter 或空白鍵，開始遊戲')
         ->assertSee('點過畫面後');
 });
+
+test('simon 頁說明 Q W A S 鍵', function () {
+    $this->get('/simon')
+        ->assertOk()
+        ->assertSee('<kbd>Q</kbd>', false)
+        ->assertSee('<kbd>W</kbd>', false)
+        ->assertSee('<kbd>A</kbd>', false)
+        ->assertSee('<kbd>S</kbd>', false)
+        ->assertSee('Q、W、A、S');
+});

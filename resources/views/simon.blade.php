@@ -23,7 +23,7 @@
                     height="360"
                     tabindex="0"
                     role="application"
-                    aria-label="Simon Says 遊戲畫面。按數字鍵 1 到 4 對應左上、右上、左下、右下四個按鈕，按 Enter 或空白鍵開始。"
+                    aria-label="Simon Says 遊戲畫面。按數字鍵 1 到 4，或 Q、W、A、S，對應左上、右上、左下、右下四個按鈕，按 Enter 或空白鍵開始。"
                     class="term-card aspect-square w-full max-w-sm touch-none bg-surface"
                 ></canvas>
 
@@ -55,6 +55,7 @@
                     <li>用滑鼠或觸控點中央的圓形，或按 <kbd>Enter</kbd>，開始遊戲。點過畫面後也可以按空白鍵。</li>
                     <li>看按鈕亮起的順序，等它播完，再照著按一遍。</li>
                     <li>用滑鼠或觸控直接點按鈕，或用鍵盤：<kbd>1</kbd> 左上、<kbd>2</kbd> 右上、<kbd>3</kbd> 左下、<kbd>4</kbd> 右下。</li>
+                    <li>也可以用 <kbd>Q</kbd> 左上、<kbd>W</kbd> 右上、<kbd>A</kbd> 左下、<kbd>S</kbd> 右下，位置和四個按鈕的排列一致。</li>
                     <li>按錯或超過 3 秒沒按就結束，再按 <kbd>Enter</kbd> 重新開始。</li>
                     <li>目前不支援方向鍵。</li>
                 </ul>
