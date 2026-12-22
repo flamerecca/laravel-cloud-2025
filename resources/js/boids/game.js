@@ -100,6 +100,11 @@ export async function startBoids(canvas) {
     };
 
     canvas.addEventListener('pointerdown', (event) => {
+        // Only the primary button or a touch counts; a right click must not start pulling.
+        if (event.pointerType === 'mouse' && event.button !== 0) {
+            return;
+        }
+
         event.preventDefault();
         canvas.focus();
         canvas.setPointerCapture(event.pointerId);
@@ -118,8 +123,14 @@ export async function startBoids(canvas) {
         held.delete(event.pointerId);
         syncPointer(event.shiftKey);
     };
-    canvas.addEventListener('pointerup', release);
-    canvas.addEventListener('pointercancel', release);
+    // lostpointercapture follows pointerup and pointercancel, and also fires when capture is
+    // lost any other way, so it is the one place a held pointer is let go.
+    canvas.addEventListener('lostpointercapture', release);
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+    window.addEventListener('blur', () => {
+        held.clear();
+        syncPointer(false);
+    });
 
     window.addEventListener('keydown', (event) => {
         if (event.key !== ' ' || event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
