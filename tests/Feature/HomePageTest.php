@@ -95,3 +95,18 @@ test('首頁連結列有 Simon Says 站內入口', function () {
         expect($link[0] ?? '')->toContain('target="_blank"');
     }
 });
+
+test('首頁簡介區有「查看課程」按鈕，指向課程區塊', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="#courses"', false)
+        ->assertSee('id="courses"', false)
+        ->assertSeeInOrder(['查看課程', 'id="courses"', '想跟我學，可以從這裡開始'], false);
+});
+
+test('首頁課程卡片以三欄並排呈現', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-courses', false)
+        ->assertSee('lg:grid-cols-3', false);
+});
