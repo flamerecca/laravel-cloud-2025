@@ -2,7 +2,7 @@
 
 pub const WIDTH: f32 = 640.0;
 pub const HEIGHT: f32 = 400.0;
-pub const MAX_COUNT: usize = 4000;
+pub const MAX_COUNT: usize = 10_000;
 pub const DEFAULT_COUNT: usize = 1000;
 pub const MAX_SPEED: f32 = 4.0;
 
@@ -27,12 +27,12 @@ pub enum Pointer {
 }
 
 const MIN_SPEED: f32 = 1.0;
-const NEIGHBOR_RADIUS: f32 = 40.0;
+const NEIGHBOR_RADIUS: f32 = 20.0;
 const SEPARATION_RADIUS: f32 = 15.0;
 const POINTER_RADIUS: f32 = 150.0;
 const SEPARATION_GAIN: f32 = 0.3;
 const ALIGNMENT_GAIN: f32 = 0.05;
-const COHESION_GAIN: f32 = 0.0015;
+const COHESION_GAIN: f32 = 0.003;
 const POINTER_GAIN: f32 = 0.2;
 /// One simulation step is 16 ms; longer frames scale the step, up to this many milliseconds.
 const MAX_DT_MS: u32 = 50;

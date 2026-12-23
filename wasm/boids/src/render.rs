@@ -9,9 +9,9 @@ const BACKGROUND: [u8; 4] = [0x15, 0x15, 0x15, 255];
 const PHOSPHOR: [u8; 4] = [0xb5, 0xe8, 0x53, 255];
 
 /// Each boid is a small triangle pointing the way it flies.
-const NOSE: f32 = 4.5;
-const TAIL: f32 = 3.0;
-const HALF_WIDTH: f32 = 2.5;
+const NOSE: f32 = 2.25;
+const TAIL: f32 = 1.5;
+const HALF_WIDTH: f32 = 1.25;
 
 pub fn draw(flock: &Flock, frame: &mut [u8]) {
     for pixel in frame.chunks_exact_mut(4) {

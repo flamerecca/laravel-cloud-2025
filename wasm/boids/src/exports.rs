@@ -129,9 +129,19 @@ mod tests {
         set_count(0);
         assert_eq!(count(), 1);
         set_count(99_999);
-        assert_eq!(count(), 4000);
+        assert_eq!(count(), 10_000);
         set_weights(9999, 0, 100);
         tick(16);
+    }
+
+    #[test]
+    fn one_boid_is_a_few_pixels() {
+        for seed in 1..20 {
+            init(seed, 1);
+            tick(16);
+            let lit = frame().chunks(4).filter(|p| *p == [0xb5, 0xe8, 0x53, 255]).count();
+            assert!((1..=8).contains(&lit), "seed {seed}: {lit} pixels");
+        }
     }
 
     #[test]

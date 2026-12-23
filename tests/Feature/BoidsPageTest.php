@@ -27,7 +27,7 @@ test('boids 頁有數量滑桿與三個權重滑桿', function () {
     $this->get(route('boids'))
         ->assertOk()
         ->assertSee('data-boids-count', false)
-        ->assertSee('max="4000"', false)
+        ->assertSee('max="10000"', false)
         ->assertSee('value="1000"', false)
         ->assertSee('data-boids-separation', false)
         ->assertSee('data-boids-alignment', false)

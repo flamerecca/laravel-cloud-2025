@@ -37,7 +37,7 @@
                     <div class="grid gap-4 sm:grid-cols-2">
                         <label class="flex items-center gap-3 text-sm text-ink-muted sm:col-span-2">
                             <span class="w-12 shrink-0">數量</span>
-                            <input type="range" data-boids-count min="50" max="4000" step="50" value="1000" aria-label="鳥的數量" class="min-w-0 flex-1 accent-phosphor">
+                            <input type="range" data-boids-count min="50" max="10000" step="50" value="1000" aria-label="鳥的數量" class="min-w-0 flex-1 accent-phosphor">
                             <span data-boids-count-value aria-hidden="true" class="w-12 text-right text-ink">1000</span>
                         </label>
                         <label class="flex items-center gap-3 text-sm text-ink-muted">
@@ -66,7 +66,7 @@
                     <li>在畫面上按住滑鼠或觸控，鳥群會被吸引過來。</li>
                     <li>按住 <kbd>Shift</kbd> 再按，或用第二根手指，鳥群會被驅散。</li>
                     <li>點過畫面或滑桿後，按空白鍵可以暫停或繼續。</li>
-                    <li>拉動數量滑桿，最多到 4000 隻，看看運算時間會不會跟著變長。</li>
+                    <li>拉動數量滑桿，最多到 10000 隻，看看運算時間會不會跟著變長。</li>
                     <li>分離、對齊、聚合三條規則的強度都能調，試試把其中一條關掉。</li>
                 </ul>
             </section>
