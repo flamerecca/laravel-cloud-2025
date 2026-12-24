@@ -65,7 +65,7 @@
                     <flux:heading size="xl" level="2">課程</flux:heading>
                     <flux:text>想跟我學，可以從這裡開始。</flux:text>
                 </div>
-                <div data-courses class="grid gap-6 lg:grid-cols-3">
+                <div data-courses class="grid gap-6 lg:grid-cols-2">
                     <a href="{{ route('courses.laravel') }}" class="term-card topic-card flex flex-col items-start gap-4 p-6" style="--topic-accent: #ff2d20">
                         <img src="{{ Vite::asset('resources/images/Laravel.png') }}" alt="Laravel" class="size-16 shrink-0 rounded-sm" />
                         <div class="flex flex-1 flex-col gap-2">
@@ -87,6 +87,14 @@
                         <div class="flex flex-1 flex-col gap-2">
                             <flux:heading size="lg" level="3">Laravel Rust 基礎</flux:heading>
                             <flux:text>從所有權與 Cargo 開始，學會用 Rust 寫出 Laravel 能呼叫的高效能模組。</flux:text>
+                        </div>
+                        <span class="topic-card-arrow self-end text-xl text-phosphor" aria-hidden="true">→</span>
+                    </a>
+                    <a href="{{ route('courses.pentest') }}" class="term-card topic-card flex flex-col items-start gap-4 p-6" style="--topic-accent: #38bdf8">
+                        <span class="term-card flex size-16 shrink-0 items-center justify-center text-2xl text-phosphor" aria-hidden="true">&gt;_</span>
+                        <div class="flex flex-1 flex-col gap-2">
+                            <flux:heading size="lg" level="3">AI 滲透測試</flux:heading>
+                            <flux:text>用 AI 輔助盤點攻擊面、掃描弱點並驗證修補，只在取得授權的系統上練習。</flux:text>
                         </div>
                         <span class="topic-card-arrow self-end text-xl text-phosphor" aria-hidden="true">→</span>
                     </a>

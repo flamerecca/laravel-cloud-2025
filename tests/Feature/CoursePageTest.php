@@ -92,3 +92,24 @@ test('Laravel Rust 基礎旁顯示 Laravel Rust logo', function (string $route) 
         ->assertOk()
         ->assertSee('src="'.Vite::asset('resources/images/LaravelRust.png').'" alt="Laravel Rust"', false);
 })->with(['home', 'courses.rust']);
+
+test('AI 滲透測試課程頁介紹課程並送往自己的表單', function () {
+    $this->get(route('courses.pentest'))
+        ->assertOk()
+        ->assertSeeInOrder(['AI 滲透測試', '適合對象', '課程大綱', '攻擊面盤點與威脅建模', '用 AI 輔助弱點掃描與程式碼審查', '驗證弱點與撰寫修補建議', '授權範圍與法律界線', '講師'])
+        ->assertSee('action="'.route('courses.pentest.inquiries.store').'"', false);
+});
+
+test('首頁課程區塊有 AI 滲透測試入口', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="'.route('courses.pentest').'"', false)
+        ->assertSeeInOrder(['Laravel Rust 基礎', 'AI 滲透測試']);
+});
+
+test('AI 滲透測試送出成功後顯示感謝訊息', function () {
+    $this->followingRedirects()
+        ->post(route('courses.pentest.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學滲透測試'])
+        ->assertSee('已收到你的訊息');
+    $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'pentest']);
+});

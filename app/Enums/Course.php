@@ -7,6 +7,7 @@ enum Course: string
     case Laravel = 'laravel';
     case Sdd = 'sdd';
     case Rust = 'rust';
+    case Pentest = 'pentest';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum Course: string
             self::Laravel => 'Laravel 基礎',
             self::Sdd => 'SDD 規格驅動開發',
             self::Rust => 'Laravel Rust 基礎',
+            self::Pentest => 'AI 滲透測試',
         };
     }
 
@@ -23,6 +25,7 @@ enum Course: string
             self::Laravel => 'courses.laravel',
             self::Sdd => 'courses.sdd',
             self::Rust => 'courses.rust',
+            self::Pentest => 'courses.pentest',
         };
     }
 }

@@ -104,9 +104,9 @@ test('首頁簡介區有「查看課程」按鈕，指向課程區塊', function
         ->assertSeeInOrder(['查看課程', 'id="courses"', '想跟我學，可以從這裡開始'], false);
 });
 
-test('首頁課程卡片以三欄並排呈現', function () {
+test('首頁課程卡片以兩欄並排呈現', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('data-courses', false)
-        ->assertSee('lg:grid-cols-3', false);
+        ->assertSee('lg:grid-cols-2', false);
 });
