@@ -99,7 +99,17 @@ export function createSound() {
                     master.gain.value = volume / 50;
                     master.connect(context.destination);
                 }
+                // iOS plays Web Audio as ambient sound, which the silent switch mutes.
+                // Declaring playback makes it audible like music or video.
+                if (navigator.audioSession) {
+                    navigator.audioSession.type = 'playback';
+                }
                 context.resume?.().catch(ignore);
+                // Older iOS only unlocks output after a source starts inside the gesture.
+                const silence = context.createBufferSource();
+                silence.buffer = context.createBuffer(1, 1, 22050);
+                silence.connect(context.destination);
+                silence.start(0);
             } catch {
                 context = null;
                 master = null;

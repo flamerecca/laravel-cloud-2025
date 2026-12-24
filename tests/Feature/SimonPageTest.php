@@ -75,3 +75,9 @@ test('simon 頁說明 Q W A S 鍵', function () {
         ->assertSee('<kbd>S</kbd>', false)
         ->assertSee('Q、W、A、S');
 });
+
+test('simon 頁提醒手機沒聲音時檢查靜音開關', function () {
+    $this->get('/simon')
+        ->assertOk()
+        ->assertSee('靜音開關');
+});

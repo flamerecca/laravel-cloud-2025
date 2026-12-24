@@ -66,6 +66,9 @@
                 <flux:text>
                     遊戲規則與每個影格的像素都由 Rust 編譯成的 WebAssembly 計算，瀏覽器的 JavaScript 負責把像素搬到畫布、轉送點擊與鍵盤，並用 Web Audio 合成聲音。原始碼在專案的 <code>wasm/simon/</code>。
                 </flux:text>
+                <flux:text>
+                    手機沒有聲音時，請確認沒有開啟靜音開關，並把媒體音量調大。
+                </flux:text>
             </section>
         </main>
         @fluxScripts
