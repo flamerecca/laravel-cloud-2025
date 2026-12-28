@@ -32,3 +32,4 @@ frankenphp-worker.php
 .DS_Store
 /wasm/simon/target
 /wasm/boids/target
+/wasm/donut/target
