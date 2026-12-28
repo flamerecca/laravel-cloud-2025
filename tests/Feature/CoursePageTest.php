@@ -113,3 +113,24 @@ test('AI 滲透測試送出成功後顯示感謝訊息', function () {
         ->assertSee('已收到你的訊息');
     $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'pentest']);
 });
+
+test('Laravel Cloud 部署課程頁介紹課程並送往自己的表單', function () {
+    $this->get(route('courses.cloud'))
+        ->assertOk()
+        ->assertSeeInOrder(['Laravel Cloud 部署', '適合對象', '課程大綱', '建立應用程式與連接 GitHub', '環境變數與資料庫設定', '佇列、排程與快取', '自訂網域與持續部署', '講師'])
+        ->assertSee('action="'.route('courses.cloud.inquiries.store').'"', false);
+});
+
+test('首頁課程區塊有 Laravel Cloud 部署入口', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="'.route('courses.cloud').'"', false)
+        ->assertSeeInOrder(['AI 滲透測試', 'Laravel Cloud 部署']);
+});
+
+test('Laravel Cloud 部署送出成功後顯示感謝訊息', function () {
+    $this->followingRedirects()
+        ->post(route('courses.cloud.inquiries.store'), ['name' => '王小明', 'email' => 'ming@example.com', 'message' => '想學部署'])
+        ->assertSee('已收到你的訊息');
+    $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'cloud']);
+});
