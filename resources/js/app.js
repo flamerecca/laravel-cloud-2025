@@ -32,3 +32,15 @@ if (boids) {
             document.querySelector('[data-boids-fallback]')?.removeAttribute('hidden');
         });
 }
+
+const donut = document.querySelector('pre[data-donut]');
+
+if (donut) {
+    import('./donut/game.js')
+        .then(({ startDonut }) => startDonut(donut))
+        .catch(() => {
+            donut.hidden = true;
+            document.querySelector('[data-donut-controls]')?.setAttribute('hidden', '');
+            document.querySelector('[data-donut-fallback]')?.removeAttribute('hidden');
+        });
+}
