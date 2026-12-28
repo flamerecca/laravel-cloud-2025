@@ -99,7 +99,7 @@
                         <span class="topic-card-arrow self-end text-xl text-phosphor" aria-hidden="true">→</span>
                     </a>
                     <a href="{{ route('courses.cloud') }}" class="term-card topic-card flex flex-col items-start gap-4 p-6" style="--topic-accent: #a78bfa">
-                        <span class="term-card flex size-16 shrink-0 items-center justify-center text-2xl text-phosphor" aria-hidden="true">☁</span>
+                        <img src="{{ Vite::asset('resources/images/LaravelCloud.png') }}" alt="Laravel Cloud" class="size-16 shrink-0 rounded-sm bg-white" />
                         <div class="flex flex-1 flex-col gap-2">
                             <flux:heading size="lg" level="3">Laravel Cloud 部署</flux:heading>
                             <flux:text>從連接 GitHub 開始，把 Laravel 應用程式部署到 Laravel Cloud，並設定資料庫、佇列與網域。</flux:text>

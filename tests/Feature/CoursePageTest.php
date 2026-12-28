@@ -134,3 +134,9 @@ test('Laravel Cloud 部署送出成功後顯示感謝訊息', function () {
         ->assertSee('已收到你的訊息');
     $this->assertDatabaseHas('course_inquiries', ['email' => 'ming@example.com', 'course' => 'cloud']);
 });
+
+test('Laravel Cloud 部署旁顯示 Laravel Cloud logo', function (string $route) {
+    $this->get(route($route))
+        ->assertOk()
+        ->assertSee('src="'.Vite::asset('resources/images/LaravelCloud.png').'" alt="Laravel Cloud"', false);
+})->with(['home', 'courses.cloud']);

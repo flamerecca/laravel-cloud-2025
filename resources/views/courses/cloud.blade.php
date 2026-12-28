@@ -13,7 +13,7 @@
 
             <header class="flex flex-col gap-3">
                 <div class="flex items-center gap-4">
-                    <span class="term-card flex size-12 shrink-0 items-center justify-center text-xl text-phosphor" aria-hidden="true">☁</span>
+                    <img src="{{ Vite::asset('resources/images/LaravelCloud.png') }}" alt="Laravel Cloud" class="size-12 shrink-0 rounded-sm bg-white" />
                     <flux:heading size="xl" level="1" class="term-title">Laravel Cloud 部署</flux:heading>
                 </div>
                 <flux:text>從連接 GitHub 開始，把 Laravel 應用程式部署到 Laravel Cloud，並設定資料庫、佇列與網域。</flux:text>
